@@ -32,7 +32,7 @@ const saveHistory = (pair) => {
     return list;
 };
 
-// Yen and won have no paise, small amounts need more digits
+// Two decimals, or more when the amount is under 1
 const tidy = (amount) => {
     if (!Number.isFinite(amount)) return "";
     return String(Number(amount >= 1 ? amount.toFixed(2) : amount.toPrecision(4)));
@@ -81,7 +81,7 @@ const loadPair = async() => {
         rate = rates[to];
         fillQuote();
         const day = new Date(`${date}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
-        $("#rate").textContent = `1 ${from} = ${tidy(rate)} ${to} on ${day}`;
+        $("#rate").textContent = `1 ${from} = ${Number(rate.toPrecision(6))} ${to} on ${day}`;
         if (from !== to) showHistory(saveHistory(`${from}-${to}`), `${from}-${to}`);
     } catch (e) {
         if (turn !== latest) return;
