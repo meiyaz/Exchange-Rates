@@ -1,16 +1,16 @@
-const forExBaseURL = "https://api.exchangerate.host";
+const forExBaseURL = "https://api.frankfurter.dev/v1";
 
-const endPoints = {
-    latest: "/latest",
-    symbols: "/symbols",
-    convert: "/convert",
-    timeSeries: "/timeSeries"
+const saved = {};
+
+// Rates for one base currency: { date, rates: { INR: 92.89, ... } }
+const getRates = async(base) => {
+    if (!saved[base]) {
+        const response = await fetch(`${forExBaseURL}/latest?base=${encodeURIComponent(base)}`);
+        if (!response.ok) throw new Error(`Rates request failed: ${response.status}`);
+        const { date, rates } = await response.json();
+        saved[base] = { date, rates: { ...rates, [base]: 1 } };
+    }
+    return saved[base];
 };
 
-const hitAPI = async(endPoint) => {
-    const rawResponse = await fetch(forExBaseURL + endPoint);
-    const jsonData = await rawResponse.json();
-    return jsonData;
-}
-
-export { hitAPI, endPoints };
+export { getRates };

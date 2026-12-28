@@ -1,0 +1,142 @@
+:root {
+    --ink: #14213d;
+    --paper: #f7f9fc;
+    --line: #b9c4d6;
+    --note: #51607a;
+    --accent: #0b6e4f;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 1rem/1.5 system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+main {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 3rem 1.25rem;
+}
+
+h1 {
+    margin: 0 0 1.5rem;
+    font-size: 2.2rem;
+    line-height: 1.1;
+}
+
+h2 {
+    margin: 2rem 0 .6rem;
+    font-size: 1.1rem;
+}
+
+.converter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 1rem;
+    align-items: end;
+}
+
+.side {
+    display: grid;
+    gap: .5rem;
+}
+
+label {
+    font-weight: 600;
+}
+
+select,
+input {
+    width: 100%;
+    min-height: 3rem;
+    padding: .5rem .75rem;
+    border: 1px solid var(--line);
+    border-radius: .4rem;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+}
+
+input {
+    min-height: 4rem;
+    font-size: 1.7rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+button {
+    border: 1px solid var(--line);
+    border-radius: .4rem;
+    background: #fff;
+    color: var(--accent);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    border-color: var(--accent);
+}
+
+#swap {
+    width: 3.4rem;
+    height: 4rem;
+    font-size: 1.4rem;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+#rate {
+    min-height: 1.5em;
+    margin: 1.2rem 0 0;
+    font-size: 1.15rem;
+}
+
+#error {
+    margin: 1rem 0 0;
+    color: #a4161a;
+    font-weight: 600;
+}
+
+#history {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#history button {
+    padding: .5rem .9rem;
+}
+
+.note {
+    margin-top: 2.5rem;
+    color: var(--note);
+    font-size: .92rem;
+}
+
+.note a {
+    color: inherit;
+}
+
+@media (max-width: 36rem) {
+    .converter {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #swap {
+        width: 100%;
+        height: 3rem;
+        transform: none;
+    }
+}
